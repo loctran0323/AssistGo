@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssistGo — Sign In</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { background: var(--gray-50); display: flex; flex-direction: column; min-height: 100vh; }
+    .auth-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .auth-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+    .auth-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gray-200);
+      width: 100%;
+      max-width: 460px;
+      padding: 44px 40px;
+    }
+    .auth-logo { text-align: center; margin-bottom: 32px; }
+    .auth-logo .logo { font-size: 1.8rem; }
+    .auth-tabs {
+      display: flex;
+      background: var(--gray-100);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 32px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .auth-tab.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+    }
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; }
+    .auth-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .auth-sub { color: var(--gray-600); font-size: 0.9rem; margin-bottom: 28px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+    .form-group input, .form-group select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 0.95rem;
+      color: var(--navy);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    }
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap input { padding-left: 40px; }
+    .input-icon {
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+      width: 18px; height: 18px;
+    }
+    .btn-auth {
+      width: 100%;
+      padding: 13px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-top: 8px;
+    }
+    .btn-auth:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(37,99,235,.35); }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--gray-400); font-size: 0.85rem; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--gray-200); }
+    .demo-btn {
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .demo-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+    .auth-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.875rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .role-card {
+      border: 2px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .role-card:hover { border-color: var(--blue); background: var(--blue-light); }
+    .role-card.selected { border-color: var(--blue); background: var(--blue-light); }
+    .role-card .role-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .role-card .role-name { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
+    .role-card .role-desc { font-size: 0.75rem; color: var(--gray-600); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  </style>
+</head>
+<body>
+  <nav class="auth-nav">
+    <a href="/" class="logo">Assist<span>Go</span></a>
+    <a href="/" style="font-size:.875rem;color:var(--gray-600);font-weight:500;">← Back to home</a>
+  </nav>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <a href="/" class="logo">Assist<span>Go</span></a>
+        <p style="color:var(--gray-600);font-size:.875rem;margin-top:6px;">Your trusted transportation partner</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login">Sign In</button>
+        <button class="auth-tab" id="tab-register">Create Account</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-panel active" id="panel-login">
+        <h2 class="auth-title">Welcome back</h2>
+        <p class="auth-sub">Sign in to manage your rides and settings.</p>
+        <div class="auth-error" id="login-error">Invalid email or password. Please try again.</div>
+        <form id="login-form">
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-icon-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="login-email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-icon-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <input type="password" id="login-password" placeholder="••••••••" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-auth">Sign In</button>
+        </form>
+        <div class="divider">or</div>
+        <button class="demo-btn" id="demo-login">
+          <span>👤</span> Continue as Demo User
+        </button>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-panel" id="panel-register">
+        <h2 class="auth-title">Create your account</h2>
+        <p class="auth-sub">Join AssistGo and get accessible rides today.</p>
+        <p style="font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:10px;">I am a…</p>
+        <div class="role-selector">
+          <div class="role-card selected" data-role="rider">
+            <div class="role-icon">🧑‍🦽</div>
+            <div class="role-name">Rider</div>
+            <div class="role-desc">I need rides</div>
+          </div>
+          <div class="role-card" data-role="caregiver">
+            <div class="role-icon">👨‍👩‍👧</div>
+            <div class="role-name">Caregiver / Family</div>
+            <div class="role-desc">I book for someone</div>
+          </div>
+        </div>
+        <div class="auth-error" id="register-error"></div>
+        <form id="register-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="reg-first" placeholder="Margaret" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="reg-last" placeholder="Johnson" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="reg-phone" placeholder="(555) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="reg-dob" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="reg-password" placeholder="Min. 6 characters" required minlength="6" />
+          </div>
+          <button type="submit" class="btn-auth">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabLogin = document.getElementById('tab-login');
+    const tabReg   = document.getElementById('tab-register');
+    const panLogin = document.getElementById('panel-login');
+    const panReg   = document.getElementById('panel-register');
+    tabLogin.addEventListener('click', () => { tabLogin.classList.add('active'); tabReg.classList.remove('active'); panLogin.classList.add('active'); panReg.classList.remove('active'); });
+    tabReg.addEventListener('click',   () => { tabReg.classList.add('active'); tabLogin.classList.remove('active'); panReg.classList.add('active'); panLogin.classList.remove('active'); });
+
+    // Role cards
+    document.querySelectorAll('.role-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+      });
+    });
+
+    async function api(path, options = {}) {
+      try {
+        const res = await fetch(path, {
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+          ...options,
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || 'Request failed');
+        return json;
+      } catch (error) {
+        if (error instanceof TypeError) {
+          throw new Error('Backend is not running. Start with: npm run dev');
+        }
+        throw error;
+      }
+    }
+
+    async function migrateLegacyUser(email, password) {
+      const legacyUsers = JSON.parse(localStorage.getItem('cp_users') || '{}');
+      const legacy = legacyUsers[email];
+      if (!legacy || legacy.password !== password) return null;
+
+      try {
+        const reg = await api('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            firstName: legacy.firstName || '',
+            lastName: legacy.lastName || '',
+            email,
+            phone: legacy.phone || '',
+            dob: legacy.dob || '',
+            role: legacy.role || 'rider',
+            password,
+          })
+        });
+
+        await fetch('/api/users/me', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${reg.token}`
+          },
+          body: JSON.stringify({
+            ...legacy,
+            email,
+          })
+        });
+
+        return reg.token;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // Demo login
+    document.getElementById('demo-login').addEventListener('click', async () => {
+      try {
+        const data = await api('/api/auth/demo', { method: 'POST' });
+        localStorage.setItem('cp_token', data.token);
+        window.location.href = '/dashboard';
+      } catch (_) {}
+    });
+
+    // Login form
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass  = document.getElementById('login-password').value;
+      const err   = document.getElementById('login-error');
+      err.style.display = 'none';
+      try {
+        const data = await api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password: pass })
+        });
+        localStorage.setItem('cp_token', data.token);
+        window.location.href = '/dashboard';
+      } catch (error) {
+        const migratedToken = await migrateLegacyUser(email, pass);
+        if (migratedToken) {
+          localStorage.setItem('cp_token', migratedToken);
+          window.location.href = '/dashboard';
+          return;
+        }
+        err.textContent = error?.message || 'Invalid email or password. Please try again.';
+        err.style.display = 'block';
+      }
+    });
+
+    // Register form
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const pass  = document.getElementById('reg-password').value;
+      const err   = document.getElementById('register-error');
+      err.style.display = 'none';
+      const role  = document.querySelector('.role-card.selected')?.dataset.role || 'rider';
+      try {
+        const data = await api('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            firstName: document.getElementById('reg-first').value,
+            lastName: document.getElementById('reg-last').value,
+            email,
+            phone: document.getElementById('reg-phone').value,
+            dob: document.getElementById('reg-dob').value,
+            role,
+            password: pass,
+          })
+        });
+        localStorage.setItem('cp_token', data.token);
+        window.location.href = '/dashboard';
+      } catch (error) {
+        err.textContent = error.message || 'Unable to register.';
+        err.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

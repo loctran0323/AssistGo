@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssistGo — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="dash-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="logo">Assist<span>Go</span></a>
+      <button class="sidebar-close" id="sidebar-close">✕</button>
+    </div>
+
+    <div class="sidebar-user" id="sidebar-user">
+      <div class="avatar" id="sidebar-avatar">M</div>
+      <div>
+        <div class="sidebar-name" id="sidebar-name">Loading...</div>
+        <div class="sidebar-role" id="sidebar-role">Rider</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Overview
+      </a>
+      <a href="#" class="nav-item" data-view="rides">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        My Rides
+        <span class="nav-badge" id="upcoming-badge">2</span>
+      </a>
+      <a href="#" class="nav-item" data-view="book">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Book a Ride
+      </a>
+      <a href="#" class="nav-item" data-view="track">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Track Ride
+      </a>
+      <a href="#" class="nav-item" data-view="places">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        Saved Places
+      </a>
+      <a href="#" class="nav-item" data-view="notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+        Notifications
+        <span class="nav-badge notif-badge" id="notif-badge">2</span>
+      </a>
+      <a href="#" class="nav-item" data-view="billing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Billing
+      </a>
+      <a href="#" class="nav-item" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile & Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="nav-item logout-btn" id="logout-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title" id="topbar-title">Overview</div>
+      <div class="topbar-right">
+        <button class="topbar-icon notif-trigger" data-view="notifications" title="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="topbar-badge" id="topbar-notif-badge">2</span>
+        </button>
+        <div class="topbar-avatar" id="topbar-avatar">M</div>
+      </div>
+    </header>
+
+    <!-- VIEWS -->
+    <div class="dash-content">
+
+      <!-- ── OVERVIEW ─────────────────────────────── -->
+      <div class="view active" id="view-overview">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title" id="welcome-msg">Good morning!</h1>
+            <p class="view-sub">Here's what's happening with your rides today.</p>
+          </div>
+          <button class="btn btn-primary" data-view="book" style="white-space:nowrap;">+ Book a Ride</button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:#eff6ff;color:var(--blue);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="stat-card-num" id="stat-upcoming">2</div>
+              <div class="stat-card-label">Upcoming Rides</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:#f0fdf4;color:#16a34a;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="stat-card-num" id="stat-completed">4</div>
+              <div class="stat-card-label">Rides Completed</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:#fefce8;color:#ca8a04;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <div class="stat-card-num" id="stat-rating">4.9</div>
+              <div class="stat-card-label">Avg. Driver Rating</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:#fdf4ff;color:#9333ea;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <div>
+              <div class="stat-card-num" id="stat-spent">$61.75</div>
+              <div class="stat-card-label">Total Spent</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Ride + Activity -->
+        <div class="overview-grid">
+          <div class="card" id="next-ride-card">
+            <div class="card-header">
+              <h3 class="card-title">Next Ride</h3>
+              <span class="status-badge status-upcoming">Upcoming</span>
+            </div>
+            <div id="next-ride-content">
+              <p style="color:var(--gray-600);">No upcoming rides. Book one now!</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Activity</h3>
+              <a href="#" class="card-link" data-view="rides">View all</a>
+            </div>
+            <div class="activity-list" id="activity-list"></div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card" style="margin-top:20px;">
+          <h3 class="card-title" style="margin-bottom:16px;">Quick Actions</h3>
+          <div class="quick-actions">
+            <button class="quick-action" data-view="book">
+              <div class="qa-icon" style="background:#eff6ff;">🚗</div>
+              <span>Book a Ride</span>
+            </button>
+            <button class="quick-action" data-view="track">
+              <div class="qa-icon" style="background:#f0fdf4;">📍</div>
+              <span>Track Driver</span>
+            </button>
+            <button class="quick-action" data-view="places">
+              <div class="qa-icon" style="background:#fefce8;">❤️</div>
+              <span>Saved Places</span>
+            </button>
+            <button class="quick-action" data-view="billing">
+              <div class="qa-icon" style="background:#fdf4ff;">💳</div>
+              <span>Billing</span>
+            </button>
+            <button class="quick-action" data-view="profile">
+              <div class="qa-icon" style="background:#fff7ed;">⚙️</div>
+              <span>Settings</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MY RIDES ────────────────────────────── -->
+      <div class="view" id="view-rides">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">My Rides</h1>
+            <p class="view-sub">All your scheduled and past trips.</p>
+          </div>
+          <button class="btn btn-primary" data-view="book">+ Book a Ride</button>
+        </div>
+
+        <div class="rides-search-wrap">
+          <input type="text" id="rides-search" placeholder="Search by destination, pickup, purpose, or driver..." />
+        </div>
+        <div class="rides-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+        </div>
+
+        <div class="rides-list" id="rides-list"></div>
+      </div>
+
+      <!-- ── BOOK A RIDE ─────────────────────────── -->
+      <div class="view" id="view-book">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Book a Ride</h1>
+            <p class="view-sub">Schedule your next trip in under 2 minutes.</p>
+          </div>
+        </div>
+        <div class="book-layout">
+          <div class="card book-form-card">
+            <form id="dash-book-form">
+              <h3 style="margin-bottom:20px;font-size:1.1rem;font-weight:700;">Trip Details</h3>
+              <div class="form-group">
+                <label>Pickup Address</label>
+                <div class="address-input-wrap">
+                  <input type="text" id="book-from" placeholder="Enter pickup address" required />
+                  <div class="address-actions">
+                    <button type="button" class="use-home-btn" id="use-home-btn">Use Home</button>
+                    <button type="button" class="use-home-btn use-current-btn" id="use-current-btn">Current Location</button>
+                  </div>
+                  <div class="address-suggestions" id="from-suggestions" style="display:none;"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Drop-off Address</label>
+                <div class="address-input-wrap">
+                  <input type="text" id="book-to" placeholder="Enter destination" required />
+                  <div class="address-suggestions" id="to-suggestions" style="display:none;"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Pickup Option</label>
+                <select id="book-when">
+                  <option value="now">Now</option>
+                  <option value="in5">In 5 minutes</option>
+                  <option value="schedule">Pick date & time</option>
+                </select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div class="form-group">
+                  <label>Date</label>
+                  <input type="date" id="book-date" required />
+                </div>
+                <div class="form-group">
+                  <label>Pickup Time</label>
+                  <input type="time" id="book-time" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Purpose of Trip</label>
+                <select id="book-purpose">
+                  <option value="Medical Appointment">Medical Appointment</option>
+                  <option value="Physical Therapy">Physical Therapy</option>
+                  <option value="Pharmacy">Pharmacy</option>
+                  <option value="Grocery Shopping">Grocery Shopping</option>
+                  <option value="Social Activity">Social Activity</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <h3 style="margin:20px 0 14px;font-size:1.1rem;font-weight:700;">Accessibility Needs</h3>
+              <div class="access-checks">
+                <label class="check-pill"><input type="checkbox" id="book-wheelchair" /> ♿ Wheelchair Ramp</label>
+                <label class="check-pill"><input type="checkbox" id="book-walker" /> 🚶 Walker / Mobility Aid</label>
+                <label class="check-pill"><input type="checkbox" id="book-assist" /> 🤝 Driver Door Escort</label>
+                <label class="check-pill"><input type="checkbox" id="book-oxygen" /> 💨 Medical Equipment</label>
+              </div>
+
+              <div class="form-group" style="margin-top:16px;">
+                <label>Return Trip?</label>
+                <select id="book-return">
+                  <option value="no">One-way only</option>
+                  <option value="yes">Yes, schedule a return ride</option>
+                </select>
+              </div>
+              <div class="form-group" id="return-time-group" style="display:none;">
+                <label>Return Pickup Time</label>
+                <input type="time" id="book-return-time" />
+              </div>
+
+              <div class="form-group">
+                <label>Additional Notes for Driver</label>
+                <textarea id="book-notes" rows="2" placeholder="e.g. Ring doorbell, 2nd floor apartment..."></textarea>
+              </div>
+
+              <div class="price-estimate" id="price-estimate" style="display:none;">
+                <div>
+                  <div class="price-estimate-label">Estimated Fare</div>
+                  <div class="price-distance" id="price-distance">Distance: --</div>
+                </div>
+                <div class="price-estimate-val" id="price-val">$14.50</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top:16px;">Confirm Booking</button>
+            </form>
+
+            <div id="book-success" style="display:none;text-align:center;padding:32px 0;">
+              <div style="font-size:3rem;margin-bottom:12px;">🎉</div>
+              <h3 style="font-size:1.3rem;margin-bottom:8px;">Ride Booked!</h3>
+              <p style="color:var(--gray-600);margin-bottom:20px;">Your ride has been confirmed. You'll receive a notification when your driver is assigned.</p>
+              <button class="btn btn-primary" data-view="rides">View My Rides</button>
+            </div>
+          </div>
+
+          <div class="book-sidebar-info">
+            <div class="card">
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">Saved Places</h3>
+              <div class="saved-places-mini" id="saved-places-mini"></div>
+            </div>
+            <div class="card" style="margin-top:16px;">
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">Booking Tips</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+                <li style="font-size:.875rem;color:var(--gray-600);display:flex;gap:8px;"><span>⏱️</span>Average pickup time is 15 minutes</li>
+                <li style="font-size:.875rem;color:var(--gray-600);display:flex;gap:8px;"><span>♿</span>All vehicles are wheelchair accessible</li>
+                <li style="font-size:.875rem;color:var(--gray-600);display:flex;gap:8px;"><span>📞</span>Driver will call 10 min before arrival</li>
+                <li style="font-size:.875rem;color:var(--gray-600);display:flex;gap:8px;"><span>🔄</span>Free cancellation up to 30 min before</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TRACK RIDE ──────────────────────────── -->
+      <div class="view" id="view-track">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Track Your Ride</h1>
+            <p class="view-sub">Real-time driver location and trip status.</p>
+          </div>
+          <div class="track-ride-picker">
+            <label for="track-ride-select">Tracking Ride</label>
+            <select id="track-ride-select"></select>
+          </div>
+        </div>
+        <div class="track-layout">
+          <div class="card track-map-card">
+            <div class="mock-map" id="mock-map">
+              <div id="track-live-map"></div>
+              <div class="map-live-note" id="map-live-note">Finding your current location...</div>
+            </div>
+          </div>
+          <div class="track-info">
+            <div class="card" id="track-status-card">
+              <div class="track-status-header">
+                <span class="status-badge status-upcoming" id="track-status-badge">Driver Assigned</span>
+                <span class="track-eta" id="track-eta">ETA 12 min</span>
+              </div>
+              <div class="test-speed-control" id="test-speed-control" style="display:none;">
+                <label for="test-speed-multiplier">Test Simulation Speed</label>
+                <select id="test-speed-multiplier">
+                  <option value="10">10x</option>
+                  <option value="25">25x</option>
+                  <option value="50" selected>50x</option>
+                  <option value="75">75x</option>
+                  <option value="100">100x</option>
+                </select>
+              </div>
+              <div class="track-driver" id="track-driver-info">
+                <div class="driver-avatar">C</div>
+                <div>
+                  <div style="font-weight:700;font-size:1rem;">Carlos M.</div>
+                  <div style="font-size:.85rem;color:var(--gray-600);">⭐ 4.9 · Toyota Sienna (WAV)</div>
+                  <div style="font-size:.85rem;color:var(--gray-600);">Plate: NJ X12 3Y4</div>
+                </div>
+                <a href="tel:6095550000" class="call-driver-btn">📞 Call</a>
+              </div>
+              <div class="track-steps">
+                <div class="track-step done">
+                  <div class="track-step-dot"></div>
+                  <div>
+                    <div style="font-weight:600;font-size:.9rem;">Ride Confirmed</div>
+                    <div style="font-size:.8rem;color:var(--gray-600);">Your booking was accepted</div>
+                  </div>
+                </div>
+                <div class="track-step done">
+                  <div class="track-step-dot"></div>
+                  <div>
+                    <div style="font-weight:600;font-size:.9rem;">Driver Assigned</div>
+                    <div style="font-size:.8rem;color:var(--gray-600);">Carlos M. is heading your way</div>
+                  </div>
+                </div>
+                <div class="track-step active">
+                  <div class="track-step-dot"></div>
+                  <div>
+                    <div style="font-weight:600;font-size:.9rem;">Driver En Route</div>
+                    <div style="font-size:.8rem;color:var(--gray-600);">Arriving in ~12 minutes</div>
+                  </div>
+                </div>
+                <div class="track-step">
+                  <div class="track-step-dot"></div>
+                  <div>
+                    <div style="font-weight:600;font-size:.9rem;">Picked Up</div>
+                    <div style="font-size:.8rem;color:var(--gray-600);">On the way to destination</div>
+                  </div>
+                </div>
+                <div class="track-step">
+                  <div class="track-step-dot"></div>
+                  <div>
+                    <div style="font-weight:600;font-size:.9rem;">Arrived</div>
+                    <div style="font-size:.8rem;color:var(--gray-600);">Trip complete</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:16px;">
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px;">Share Trip Status</h3>
+              <p style="font-size:.875rem;color:var(--gray-600);margin-bottom:14px;">Let your family track this ride in real time.</p>
+              <div style="display:flex;gap:10px;">
+                <input type="text" value="(609) 555-0183" style="flex:1;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:.875rem;" readonly />
+                <button class="btn btn-primary" style="white-space:nowrap;font-size:.875rem;padding:9px 16px;">Send Link</button>
+              </div>
+              <p style="font-size:.78rem;color:var(--gray-400);margin-top:8px;">David Johnson will receive a live tracking link via SMS.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SAVED PLACES ────────────────────────── -->
+      <div class="view" id="view-places">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Saved Places</h1>
+            <p class="view-sub">Quick access to your most frequent destinations.</p>
+          </div>
+          <button class="btn btn-primary" id="add-place-btn">+ Add Place</button>
+        </div>
+        <div class="places-grid" id="places-grid"></div>
+      </div>
+
+      <!-- ── NOTIFICATIONS ──────────────────────── -->
+      <div class="view" id="view-notifications">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Notifications</h1>
+            <p class="view-sub">Ride updates, reminders, and announcements.</p>
+          </div>
+          <button class="btn" style="border:1.5px solid var(--gray-200);background:#fff;font-size:.875rem;padding:8px 16px;" id="mark-all-read">Mark all read</button>
+        </div>
+        <div class="notif-list" id="notif-list"></div>
+      </div>
+
+      <!-- ── BILLING ─────────────────────────────── -->
+      <div class="view" id="view-billing">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Billing & Payments</h1>
+            <p class="view-sub">Manage your payment methods and view receipts.</p>
+          </div>
+        </div>
+        <div class="billing-layout">
+          <div style="flex:2;display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Payment Methods</h3>
+                <button class="card-link" id="add-payment-btn">+ Add</button>
+              </div>
+              <div class="payment-methods" id="payment-methods">
+                <div class="payment-card selected">
+                  <div class="payment-icon">💳</div>
+                  <div>
+                    <div style="font-weight:600;font-size:.95rem;">Visa ending in 4242</div>
+                    <div style="font-size:.8rem;color:var(--gray-600);">Expires 08/28 · Default</div>
+                  </div>
+                  <span class="payment-badge">Default</span>
+                </div>
+                <div class="payment-card" id="insurance-card">
+                  <div class="payment-icon">🏥</div>
+                  <div>
+                    <div style="font-weight:600;font-size:.95rem;" id="billing-insurance-name">Medicare</div>
+                    <div style="font-size:.8rem;color:var(--gray-600);" id="billing-member-id">Member ID: M-8821930</div>
+                  </div>
+                  <span class="payment-badge payment-badge--green">Active</span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Receipts</h3>
+              </div>
+              <div class="receipts-list" id="receipts-list"></div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:16px;">
+            <div class="card billing-summary">
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;">This Month</h3>
+              <div class="billing-stat"><span>Rides taken</span><strong id="bill-rides">3</strong></div>
+              <div class="billing-stat"><span>Total paid</span><strong id="bill-total">$52.25</strong></div>
+              <div class="billing-stat"><span>Insurance covered</span><strong style="color:var(--green);" id="bill-covered">$30.00</strong></div>
+              <div class="billing-stat" style="border-top:1px solid var(--gray-100);padding-top:12px;margin-top:4px;"><span>Your cost</span><strong id="bill-cost">$22.25</strong></div>
+            </div>
+            <div class="card">
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px;">Medicare Rides Remaining</h3>
+              <div class="rides-meter">
+                <div class="rides-meter-bar" style="width:37.5%"></div>
+              </div>
+              <p style="font-size:.8rem;color:var(--gray-600);margin-top:8px;">3 of 8 covered rides used this month</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFILE ──────────────────────────────── -->
+      <div class="view" id="view-profile">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Profile & Settings</h1>
+            <p class="view-sub">Manage your personal information and preferences.</p>
+          </div>
+          <button class="btn btn-primary" id="save-profile-btn">Save Changes</button>
+        </div>
+        <div class="profile-layout">
+          <div style="flex:2;display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:20px;">Personal Information</h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div class="form-group"><label>First Name</label><input type="text" id="p-first" /></div>
+                <div class="form-group"><label>Last Name</label><input type="text" id="p-last" /></div>
+              </div>
+              <div class="form-group"><label>Email</label><input type="email" id="p-email" readonly style="background:var(--gray-50);color:var(--gray-400);" /></div>
+              <div class="form-group"><label>Phone</label><input type="tel" id="p-phone" /></div>
+              <div class="form-group"><label>Date of Birth</label><input type="date" id="p-dob" /></div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:16px;">Accessibility Preferences</h3>
+              <p style="font-size:.875rem;color:var(--gray-600);margin-bottom:16px;">These will be pre-filled on every ride booking.</p>
+              <div class="access-checks">
+                <label class="check-pill"><input type="checkbox" id="p-wheelchair" /> ♿ Wheelchair Ramp</label>
+                <label class="check-pill"><input type="checkbox" id="p-walker" /> 🚶 Walker / Mobility Aid</label>
+                <label class="check-pill"><input type="checkbox" id="p-assist" /> 🤝 Driver Door Escort</label>
+                <label class="check-pill"><input type="checkbox" id="p-oxygen" /> 💨 Medical Equipment</label>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:20px;">Insurance Information</h3>
+              <div class="form-group"><label>Insurance Provider</label><input type="text" id="p-insurance" placeholder="e.g. Medicare, Medicaid" /></div>
+              <div class="form-group"><label>Member ID</label><input type="text" id="p-member-id" placeholder="Your member ID" /></div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:20px;">Emergency Contact</h3>
+              <div class="form-group"><label>Name</label><input type="text" id="p-emg-name" placeholder="Contact name" /></div>
+              <div class="form-group"><label>Phone</label><input type="tel" id="p-emg-phone" placeholder="(555) 000-0000" /></div>
+              <div class="form-group"><label>Relationship</label><input type="text" id="p-emg-rel" placeholder="e.g. Son, Daughter" /></div>
+              <div class="emg-card" id="emg-preview"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:16px;">Family Access</h3>
+              <p style="font-size:.875rem;color:var(--gray-600);margin-bottom:14px;">Allow a family member to book and track your rides.</p>
+              <div class="family-member">
+                <div class="family-avatar">D</div>
+                <div>
+                  <div style="font-weight:600;font-size:.9rem;">David Johnson</div>
+                  <div style="font-size:.8rem;color:var(--gray-600);">Can book & track · Son</div>
+                </div>
+                <span style="font-size:.75rem;padding:3px 8px;background:#dcfce7;color:#166534;border-radius:100px;font-weight:600;">Active</span>
+              </div>
+              <button class="btn" style="width:100%;margin-top:12px;border:1.5px solid var(--gray-200);background:#fff;font-size:.875rem;padding:9px;">+ Invite Family Member</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dash-content -->
+  </div><!-- /dash-main -->
+
+  <!-- RATE RIDE MODAL -->
+  <div class="modal-overlay" id="rate-modal" style="display:none;">
+    <div class="modal">
+      <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:6px;">Rate Your Ride</h3>
+      <p style="font-size:.875rem;color:var(--gray-600);margin-bottom:20px;" id="rate-driver-name">How was your ride with Carlos M.?</p>
+      <div class="star-rating" id="star-rating">
+        <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+      </div>
+      <textarea placeholder="Leave a comment (optional)..." rows="3" style="width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:var(--font);font-size:.875rem;margin-top:16px;resize:none;outline:none;"></textarea>
+      <div style="display:flex;gap:12px;margin-top:20px;">
+        <button class="btn" style="flex:1;border:1.5px solid var(--gray-200);" id="rate-cancel">Skip</button>
+        <button class="btn btn-primary" style="flex:1;" id="rate-submit">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD PLACE MODAL -->
+  <div class="modal-overlay" id="place-modal" style="display:none;">
+    <div class="modal">
+      <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:20px;">Add Saved Place</h3>
+      <div class="form-group"><label>Label</label><input type="text" id="place-label" placeholder="e.g. Doctor's Office" /></div>
+      <div class="form-group"><label>Address</label><input type="text" id="place-address" placeholder="Full address" /></div>
+      <div class="form-group">
+        <label>Icon</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span class="icon-pick selected" data-icon="🏠">🏠</span>
+          <span class="icon-pick" data-icon="🏥">🏥</span>
+          <span class="icon-pick" data-icon="🛒">🛒</span>
+          <span class="icon-pick" data-icon="💊">💊</span>
+          <span class="icon-pick" data-icon="👨‍👩‍👧">👨‍👩‍👧</span>
+          <span class="icon-pick" data-icon="⛪">⛪</span>
+          <span class="icon-pick" data-icon="🏋️">🏋️</span>
+          <span class="icon-pick" data-icon="📍">📍</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:20px;">
+        <button class="btn" style="flex:1;border:1.5px solid var(--gray-200);" id="place-cancel">Cancel</button>
+        <button class="btn btn-primary" style="flex:1;" id="place-save">Save Place</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

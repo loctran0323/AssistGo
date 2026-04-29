@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssistGo — Accessible Rides for Everyone</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="#" class="logo">Assist<span>Go</span></a>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#why-us">Why AssistGo</a></li>
+        <li><a href="/login" style="font-weight:600;color:var(--gray-600);font-size:.95rem;">Sign In</a></li>
+        <li><a href="/login" class="btn btn-nav">Get Started</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#why-us">Why AssistGo</a>
+      <a href="#book" class="btn btn-primary">Book a Ride</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">Accessible • Affordable • Reliable</div>
+      <h1 class="hero-title">
+        Transportation That <br />
+        <span class="highlight">Puts You First</span>
+      </h1>
+      <p class="hero-sub">
+        AssistGo delivers on-demand, door-to-door rides built specifically for
+        elderly, disabled, and homebound individuals — with the accommodations,
+        care, and reliability you deserve.
+      </p>
+      <div class="hero-cta">
+        <a href="#book" class="btn btn-primary btn-lg">Schedule Your Ride</a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">15 min</span>
+          <span class="stat-label">Avg. pickup time</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">Always available</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">ADA-compliant fleet</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- PROBLEM BANNER -->
+  <section class="problem-banner">
+    <div class="container">
+      <p class="problem-text">
+        <strong>3.6 million Americans</strong> miss medical appointments every year due to lack of transportation.
+        AssistGo is changing that.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Simple & Straightforward</div>
+        <h2 class="section-title">How AssistGo Works</h2>
+        <p class="section-sub">Getting a ride is as easy as three steps — book through the app, website, or even by phone.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon step-icon--1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+          </div>
+          <div class="step-num">01</div>
+          <h3>Enter Your Details</h3>
+          <p>Input your pickup address, destination, preferred time, and any special accessibility needs — all in one place.</p>
+        </div>
+        <div class="step-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="step">
+          <div class="step-icon step-icon--2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v3h-7V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+          </div>
+          <div class="step-num">02</div>
+          <h3>We Match Your Ride</h3>
+          <p>Our system dispatches a certified, trained driver with a vehicle equipped for your specific accessibility requirements.</p>
+        </div>
+        <div class="step-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="step">
+          <div class="step-icon step-icon--3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="step-num">03</div>
+          <h3>Door-to-Door Service</h3>
+          <p>Your driver arrives, assists you from your home into the vehicle, and ensures you arrive safely and comfortably.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section section--gray" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Built for You</div>
+        <h2 class="section-title">Every Ride, Fully Accommodated</h2>
+        <p class="section-sub">We combine the on-demand convenience of ridesharing with the specialized care of paratransit — without the week-long wait.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card feature-card--large">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Trained & Certified Drivers</h3>
+          <p>Every AssistGo driver completes specialized training in elder care, disability assistance, and patient transport — background-checked and licensed.</p>
+          <ul class="feature-list">
+            <li>CPR & first-aid certified</li>
+            <li>Sensitivity and mobility training</li>
+            <li>Fully background-screened</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v3h-7V8z"/></svg>
+          </div>
+          <h3>Accessible Fleet</h3>
+          <p>Vehicles with wheelchair ramps, hand rails, extra-wide doors, and securement systems — every ride, guaranteed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>On-Demand, No Waiting Weeks</h3>
+          <p>Book today for a ride today. No advance reservations required — just like your favorite rideshare, but built for accessibility.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Door-to-Door Assistance</h3>
+          <p>Drivers help you from your front door into the vehicle and from the vehicle to your destination entrance — every time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <h3>Affordable Pricing</h3>
+          <p>Transparent, flat-rate pricing with no surge pricing during peak hours. Medicaid and insurance billing available.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <h3>Phone & Caregiver Booking</h3>
+          <p>Book by phone, app, or web. Family members and caregivers can schedule rides on behalf of loved ones.</p>
+        </div>
+        <div class="feature-card feature-card--large feature-card--accent">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <h3>Real-Time Tracking & Notifications</h3>
+          <p class="feature-lead">Family members receive live ride tracking, driver arrival alerts, and trip completion confirmations — so everyone has peace of mind.</p>
+          <ul class="feature-list">
+            <li>Live GPS tracking shared with family</li>
+            <li>SMS & push notifications</li>
+            <li>Post-ride safety confirmation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CAREPATH -->
+  <section class="section" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Competitive Advantage</div>
+        <h2 class="section-title">Why AssistGo Wins</h2>
+        <p class="section-sub">We're not just another rideshare — and we're not slow paratransit. We're the disruptive middle ground the market has been waiting for.</p>
+      </div>
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="highlight-col">AssistGo</th>
+              <th>Uber / Lyft</th>
+              <th>Paratransit (NJ Transit)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>On-demand booking</td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span> Days in advance</td>
+            </tr>
+            <tr>
+              <td>Wheelchair-accessible vehicles</td>
+              <td class="highlight-col"><span class="check">✓</span> All vehicles</td>
+              <td><span class="partial">~</span> Limited</td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Door-to-door driver assistance</td>
+              <td class="highlight-col"><span class="check">✓</span> Always</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="partial">~</span> Varies</td>
+            </tr>
+            <tr>
+              <td>Specialized driver training</td>
+              <td class="highlight-col"><span class="check">✓</span> Required</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Affordable flat-rate pricing</td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="partial">~</span> Surge pricing</td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Family tracking & notifications</td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="partial">~</span> Limited</td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>Insurance / Medicaid billing</td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Real Impact</div>
+        <h2 class="section-title">Who We Serve</h2>
+      </div>
+      <div class="use-cases">
+        <div class="use-case">
+          <div class="use-case-emoji">🏥</div>
+          <h3>Medical Appointments</h3>
+          <p>Never miss a doctor's visit, dialysis session, or specialist appointment again — reliable, on-time, every time.</p>
+        </div>
+        <div class="use-case">
+          <div class="use-case-emoji">🛒</div>
+          <h3>Grocery & Errands</h3>
+          <p>Independent living means being able to shop, run errands, and stay engaged in daily life on your own schedule.</p>
+        </div>
+        <div class="use-case">
+          <div class="use-case-emoji">👨‍👩‍👧</div>
+          <h3>Family & Social Events</h3>
+          <p>No one should miss a grandchild's birthday or a community gathering because they couldn't find a ride.</p>
+        </div>
+        <div class="use-case">
+          <div class="use-case-emoji">💊</div>
+          <h3>Pharmacy & Therapy</h3>
+          <p>Physical therapy, prescription pickups, mental health appointments — all the recurring trips that keep people healthy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section class="section section--dark" id="book">
+    <div class="container">
+      <div class="booking-wrap">
+        <div class="booking-info">
+          <div class="section-tag section-tag--light">Get Started</div>
+          <h2 class="section-title" style="color:white;">Schedule Your Ride Today</h2>
+          <p style="color: rgba(255,255,255,0.75); margin-bottom: 2rem;">
+            Book in under 2 minutes. A trained AssistGo driver will be on their way.
+          </p>
+          <ul class="booking-perks">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              No advance booking required
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              All accessibility needs accommodated
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Transparent pricing, no surprises
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Book for a loved one instantly
+            </li>
+          </ul>
+        </div>
+        <div class="booking-form-card">
+          <h3>Book a Ride</h3>
+          <form class="booking-form" id="booking-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" placeholder="Margaret" required />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" placeholder="Johnson" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="(555) 000-0000" required />
+            </div>
+            <div class="form-group">
+              <label for="pickup">Pickup Address</label>
+              <input type="text" id="pickup" placeholder="123 Main St, Springfield, NJ" required />
+            </div>
+            <div class="form-group">
+              <label for="dropoff">Drop-off Address</label>
+              <input type="text" id="dropoff" placeholder="456 Medical Center Dr, Newark, NJ" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-method">Preferred Contact Method</label>
+              <select id="contact-method">
+                <option value="sms">Text Message (SMS)</option>
+                <option value="call">Phone Call</option>
+                <option value="email">Email</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" required />
+              </div>
+              <div class="form-group">
+                <label for="time">Pickup Time</label>
+                <input type="time" id="time" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="accessibility">Accessibility Needs</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" value="wheelchair" /> Wheelchair access</label>
+                <label class="checkbox-label"><input type="checkbox" value="walker" /> Walker / mobility aid</label>
+                <label class="checkbox-label"><input type="checkbox" value="assistance" /> Driver escort assistance</label>
+                <label class="checkbox-label"><input type="checkbox" value="oxygen" /> Medical equipment (oxygen, etc.)</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="notes">Additional Notes</label>
+              <textarea id="notes" rows="2" placeholder="Any other information for your driver..."></textarea>
+            </div>
+            <div class="fare-preview" id="fare-preview" style="display:none;">
+              <span>Estimated Fare</span>
+              <strong id="fare-preview-value">$18.00</strong>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+          </form>
+          <div class="form-success" id="form-success" style="display:none;">
+            <div class="success-icon">✓</div>
+            <h3>Ride Booked!</h3>
+            <p>We'll send a confirmation and driver details to your phone shortly. Thank you for choosing AssistGo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Assist<span>Go</span></a>
+          <p>Reliable, accessible, and affordable transportation for elderly, disabled, and homebound individuals.</p>
+          <div class="footer-contact">
+            <p>📞 1-800-CAREPATH</p>
+            <p>✉️ support@assistgo.com</p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#why-us">Why AssistGo</a></li>
+            <li><a href="#book">Book a Ride</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Driver Portal</a></li>
+            <li><a href="#">Caregiver Access</a></li>
+            <li><a href="#">Insurance Billing</a></li>
+            <li><a href="#">Accessibility Guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">ADA Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 AssistGo Inc. All rights reserved. | ORF 401 Final Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="app.js"></script>
+</body>
+</html>

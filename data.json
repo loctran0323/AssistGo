@@ -1,0 +1,226 @@
+{
+  "users": {
+    "demo@carepath.com": {
+      "firstName": "Margaret",
+      "lastName": "Johnson",
+      "email": "demo@carepath.com",
+      "phone": "(609) 555-0182",
+      "dob": "1948-03-15",
+      "role": "rider",
+      "wheelchair": true,
+      "walker": false,
+      "oxygen": false,
+      "driverAssist": true,
+      "emergencyName": "David Johnson",
+      "emergencyPhone": "(609) 555-0183",
+      "emergencyRel": "Son",
+      "insurance": "Medicare",
+      "memberId": "M-8821930",
+      "savedPlaces": [
+        {
+          "name": "Home",
+          "address": "47 Maple St, Trenton, NJ",
+          "icon": "🏠"
+        },
+        {
+          "name": "Dr. Patel's Office",
+          "address": "Princeton Medical Group, Princeton, NJ",
+          "icon": "🏥"
+        },
+        {
+          "name": "ShopRite",
+          "address": "ShopRite, Hamilton, NJ",
+          "icon": "🛒"
+        }
+      ],
+      "notifications": [
+        {
+          "id": 1,
+          "type": "reminder",
+          "text": "Your ride to Capital Health is tomorrow at 9:30 AM. Driver Carlos M. will pick you up.",
+          "time": "2 hours ago",
+          "read": false
+        },
+        {
+          "id": 2,
+          "type": "promo",
+          "text": "Your Medicare plan now covers 8 CarePath rides per month. Update your billing info to activate.",
+          "time": "1 day ago",
+          "read": false
+        },
+        {
+          "id": 3,
+          "type": "completed",
+          "text": "Ride to Princeton Medical Group completed. Please rate your experience.",
+          "time": "2 days ago",
+          "read": true
+        }
+      ],
+      "rides": [
+        {
+          "id": "R001",
+          "status": "upcoming",
+          "from": "47 Maple St, Trenton, NJ",
+          "to": "Capital Health Medical Center, Trenton, NJ",
+          "date": "2026-04-30T15:08:54.570Z",
+          "time": "09:30",
+          "driver": "Carlos M.",
+          "driverRating": 4.9,
+          "vehicle": "Toyota Sienna (WAV)",
+          "plate": "NJ X12 3Y4",
+          "wheelchair": true,
+          "assistance": true,
+          "price": 18.5,
+          "purpose": "Medical Appointment"
+        },
+        {
+          "id": "R002",
+          "status": "upcoming",
+          "from": "47 Maple St, Trenton, NJ",
+          "to": "ShopRite, Hamilton, NJ",
+          "date": "2026-05-02T15:08:54.570Z",
+          "time": "13:00",
+          "driver": null,
+          "vehicle": null,
+          "wheelchair": false,
+          "assistance": true,
+          "price": 12,
+          "purpose": "Grocery Shopping"
+        },
+        {
+          "id": "R003",
+          "status": "completed",
+          "from": "47 Maple St, Trenton, NJ",
+          "to": "Princeton Medical Group, Princeton, NJ",
+          "date": "2026-04-27T15:08:54.570Z",
+          "time": "10:00",
+          "driver": "Aisha K.",
+          "driverRating": 5,
+          "vehicle": "Honda Odyssey (WAV)",
+          "plate": "NJ AB7 9CD",
+          "wheelchair": true,
+          "assistance": true,
+          "price": 24.75,
+          "purpose": "Physical Therapy",
+          "rating": 5
+        }
+      ],
+      "password": "demo123"
+    },
+    "testuser@example.com": {
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "testuser@example.com",
+      "phone": "555",
+      "dob": "2000-01-01",
+      "role": "rider",
+      "password": "secret123",
+      "wheelchair": false,
+      "walker": false,
+      "oxygen": false,
+      "driverAssist": false,
+      "emergencyName": "",
+      "emergencyPhone": "",
+      "emergencyRel": "",
+      "insurance": "",
+      "memberId": "",
+      "savedPlaces": [],
+      "notifications": [
+        {
+          "id": 1777478195067,
+          "type": "completed",
+          "text": "Ride to Quaker Bridge Road completed successfully.",
+          "time": "Just now",
+          "read": true
+        },
+        {
+          "id": 1777477160695,
+          "type": "booked",
+          "text": "Ride to Quaker Bridge Road booked for 10:40 PM. We'll assign a driver shortly.",
+          "time": "Just now",
+          "read": true
+        },
+        {
+          "id": 1777476897227,
+          "type": "booked",
+          "text": "Ride to Trenton booked for 11:34 AM. We'll assign a driver shortly.",
+          "time": "Just now",
+          "read": false
+        },
+        {
+          "id": 1777476141989,
+          "type": "booked",
+          "text": "Ride to Trenton booked for 12:23 AM. We'll assign a driver shortly.",
+          "time": "Just now",
+          "read": true
+        },
+        {
+          "id": 1777475474230,
+          "type": "welcome",
+          "text": "Welcome to CarePath! Book your first ride below.",
+          "time": "Just now",
+          "read": false
+        }
+      ],
+      "rides": [
+        {
+          "id": "R1777476141989",
+          "status": "cancelled",
+          "from": "Firestone Library, 1 Washington Road, Princeton, NJ 08544, United States of America",
+          "to": "Trenton, NJ, United States of America",
+          "date": "2026-04-29T00:00:00",
+          "time": "00:23",
+          "driver": null,
+          "vehicle": null,
+          "wheelchair": true,
+          "assistance": false,
+          "oxygen": false,
+          "price": 61.49,
+          "purpose": "Medical Appointment"
+        },
+        {
+          "id": "R1777476897227",
+          "status": "upcoming",
+          "from": "Firestone Library, 1 Washington Road, Princeton, NJ 08544, United States of America",
+          "to": "Trenton, NJ, United States of America",
+          "date": "2026-04-29T00:00:00",
+          "time": "11:34",
+          "driver": null,
+          "vehicle": null,
+          "wheelchair": true,
+          "assistance": false,
+          "oxygen": false,
+          "price": 36.63,
+          "purpose": "Medical Appointment",
+          "pickupOption": "now"
+        },
+        {
+          "id": "R1777477160695",
+          "status": "completed",
+          "from": "Firestone Library, 1 Washington Road, Princeton, NJ 08544, United States of America",
+          "to": "Quaker Bridge Road, West Windsor, NJ 08607, United States of America",
+          "date": "2026-04-29T00:00:00",
+          "time": "22:40",
+          "driver": "AssistGo Driver",
+          "vehicle": null,
+          "wheelchair": true,
+          "assistance": false,
+          "oxygen": false,
+          "price": 37.26,
+          "purpose": "Medical Appointment",
+          "pickupOption": "schedule",
+          "completedAt": "2026-04-29T15:56:35.067Z",
+          "driverRating": 4.8,
+          "rating": 5
+        }
+      ]
+    }
+  },
+  "sessions": {
+    "2afd35d8-785d-4dc6-9127-abbd06239c28": "demo@carepath.com",
+    "ae8c7a04-a2cb-4b69-8af2-8c396ca4ae05": "testuser@example.com",
+    "cbef750a-a268-4af2-b9b9-2acaa0a3708a": "testuser@example.com",
+    "9d2cd313-93d4-413b-9ba0-11604bcde1c0": "testuser@example.com",
+    "5b88233d-6f90-4f0c-b56b-1acb9de47985": "testuser@example.com"
+  }
+}
